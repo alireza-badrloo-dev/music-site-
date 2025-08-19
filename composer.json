@@ -1,0 +1,20 @@
+{
+    "name": "music/php-mvc",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Core\\": "core/"
+        },
+        "files":[
+            "core/Helpers.php"
+        ] 
+    },
+    "authors": [
+        {
+            "name": "balireza27",
+            "email": "balireza3040@gmail.com"
+        }
+    ],
+    "require": {}
+}

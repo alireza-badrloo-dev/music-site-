@@ -1,0 +1,243 @@
+/* لپ‌تاپ: grid با 8 ستون */
+@media (min-width: 1200px) {
+  .song-grid-xl {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 16px;
+  }
+}
+
+/* کارت آهنگ */
+.song-card {
+  position: relative;
+  overflow: hidden;
+  height: 180px;
+  border-radius: 8px;
+}
+
+.song-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+  border-radius: 8px;
+}
+
+.song-card:hover img {
+  transform: scale(1.05);
+}
+
+/* برچسب آهنگ ویژه */
+.badge-special {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background-color: rgba(255, 255, 255, 0.47);
+  color: #fff;
+  padding: 2px 6px;
+  font-size: 12px;
+  border-radius: 4px;
+  z-index: 2;
+}
+
+/* اطلاعات پایین کارت */
+.info-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  padding: 6px 0;
+}
+@import url("https://cdn.jsdelivr.net/npm/vazirmatn-font@1.0.0/dist/Vazirmatn-font-face.css");
+
+body {
+  font-family: "Vazirmatn", sans-serif;
+  background-color: #f9fafb;
+  margin: 0;
+}
+
+.song-grid-xl {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 1199.98px) {
+  .song-grid-xl {
+    display: none;
+  }
+}
+
+/* کارت‌ها در بوت‌استرپ (برای موبایل و تبلت) */
+@media (max-width: 1199.98px) {
+  .row-cols-2,
+  .row-cols-md-4 {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+.song-card {
+  background: #1e2a47;
+  position: relative;
+  overflow: hidden;
+  height: 180px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(30, 42, 71, 0.3);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.song-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(30, 42, 71, 0.5);
+}
+
+.song-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: transform 0.4s ease;
+  filter: brightness(0.85);
+}
+
+.song-card:hover img {
+  transform: scale(1.1);
+  filter: brightness(1);
+}
+
+.badge-special {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: linear-gradient(45deg, #ff6a00, #ee0979);
+  color: white;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 20px;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(238, 9, 121, 0.5);
+}
+
+.info-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 12px 8px;
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.8));
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  backdrop-filter: blur(4px);
+  border-radius: 0 0 12px 12px;
+  transition: background 0.3s ease;
+}
+
+.song-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.song-artist {
+  font-weight: 400;
+  font-size: 12px;
+  opacity: 0.8;
+  margin-top: 4px;
+}
+
+.custom-info-card {
+  background: #dbdbdb;
+  border: none;
+
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.custom-info-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+.custom-info-card .icon-wrapper {
+  background: #ffffff;
+  width: 72px;
+  height: 72px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.custom-info-card h5 {
+  color: #007bff;
+}
+
+.custom-info-card p {
+  color: #555;
+  line-height: 1.9;
+  font-size: 15px;
+}
+/* footer */
+.footer-custom {
+  background-color: #0f1c2c;
+  font-size: 14px;
+  border-top: 1px solid #1f2f3c;
+}
+
+.footer-custom p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.social-icons a {
+  color: #ffffff;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-icons a:hover {
+  transform: scale(1.2);
+}
+
+.social-icon.telegram:hover {
+  color: #29b6f6;
+}
+
+.social-icon.instagram:hover {
+  color: #e1306c;
+}
+
+.social-icon.youtube:hover {
+  color: #ff0000;
+}
+
+.social-icon.spotify:hover {
+  color: #1db954;
+}
+/* موزیک پلیر */
+.music-player-minimal {
+  background-color: #1c1f26;
+  border: 1px solid #2e2e36;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.music-player-minimal:hover {
+  background-color: #232730;
+}
+
+#songTitle {
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

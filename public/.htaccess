@@ -1,0 +1,7 @@
+Options -Indexes
+RewriteEngine On
+
+# اگه فایل یا پوشه وجود نداشت، همه‌چی بره سمت index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]
