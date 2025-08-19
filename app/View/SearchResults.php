@@ -184,8 +184,8 @@
                     <div class="icon-wrapper mb-3 mx-auto" style="border-radius: 50%;">
                         <img src="/img/music.png" class="img-fluid" alt="موزیک‌فا" />
                     </div>
-                    <h5 class="mb-3 text-primary fw-bold fs-4">آهنگ جدید</h5>
-                    <h4 class="mb-4">نتایج جستجو برای: <strong><?= htmlspecialchars($query) ?: 'همه آهنگ‌ها' ?></strong>
+                    
+                    <h4 class="mb-4 text-primary fw-bold">نتایج جستجو برای: <strong><?= htmlspecialchars($query) ?: 'همه آهنگ‌ها' ?></strong>
                     </h4>
                 </div>
                 <?php
