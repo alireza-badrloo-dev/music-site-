@@ -17,9 +17,9 @@ function redirect($path){
     header("location: $path");
 }
 
-// function csrf_token(){
-//     $data = bin2hex(random_bytes(16));
-//     $_SESSION["csrf_token"] = $data;
-//     return $data;
-// }
+function csrf_token(){
+    $data = bin2hex(random_bytes(16));
+    $_SESSION["csrf_token"] = $data;
+    return $data;
+}
 ?>

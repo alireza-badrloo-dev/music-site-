@@ -29,6 +29,11 @@ class Router
         $uri = '/' . trim($uri, '/');
 
         $method = $_SERVER["REQUEST_METHOD"];
+        if ($method == "POST") {
+            if (!isset($_POST["csrf_token"]) OR $_POST["csrf_token"] != $_SESSION["csrf_token"]) {
+                die("CSRF Attack Detected!");
+            }
+        }
         foreach (self::$routes[$method] as $routes => $value) {
             $pattern = "#^" . preg_replace("/\{([a-zA-Z]+)\}/", "(?P<$1>[^/]+)", $routes) . "$#";
             if (preg_match($pattern, $uri, $matches)) {

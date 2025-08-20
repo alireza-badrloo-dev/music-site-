@@ -218,6 +218,7 @@
                                     <label class="form-label text-white">متن نظر:</label>
                                     <textarea class="form-control" name="message" rows="3"></textarea>
                                 </div>
+                                <input type="hidden" name="csrf_token" value="<?= csrf_token() ?>">
                                 <button type="submit" class="btn btn-primary">ارسال نظر</button>
                             </form>
 
@@ -227,7 +228,7 @@
                                 <?php foreach ($comments as $comment): ?>
                                     <li class="mb-2 p-3 rounded rounded-2" style="background-color:#f0f0f0;">
                                         <strong><?= htmlspecialchars($comment['name']) ?></strong>
-                                        <small><?=unixtimestamp_to_shamsi($song["time"], "HH:mm:ss_y/MM/dd")   ?></small>
+                                        <small><?= unixtimestamp_to_shamsi($song["time"], "HH:mm:ss_y/MM/dd") ?></small>
                                         <p><?= nl2br(htmlspecialchars($comment['message'])) ?></p>
                                     </li>
                                 <?php endforeach; ?>
