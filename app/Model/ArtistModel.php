@@ -41,7 +41,7 @@ class ArtistModel extends Model
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    // گرفتن تعداد کل آهنگ‌های یک خواننده برای محاسبه totalPages
+    // گرفتن تعداد کل آهنگ‌های یک خواننده
     public static function countSongsByArtist($artist_id)
     {
         $db = self::connect();
@@ -51,8 +51,36 @@ class ArtistModel extends Model
         return (int) $stmt->fetchColumn();
     }
 
-   
+    // تعداد کل خوانندگان
+    public static function countAll()
+    {
+        $db = self::connect();
+        $stmt = $db->query("SELECT COUNT(*) as total FROM " . static::$table);
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+        return (int) $result['total'];
+    }
 
-   
+    // گرفتن همه خوانندگان مرتب شده بر اساس نام
+    public static function getAll()
+    {
+        $db = self::connect();
+        return $db->query("SELECT id, name FROM artist ORDER BY id DESC")->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    // افزودن خواننده جدید
+    public static function add($name)
+    {
+        $db = self::connect();
+        $stmt = $db->prepare("INSERT INTO artist (name) VALUES (?)");
+        return $stmt->execute([$name]);
+    }
+
+    // حذف خواننده
+    public static function delete($id)
+    {
+        $db = self::connect();
+        $stmt = $db->prepare("DELETE FROM artist WHERE id = ?");
+        return $stmt->execute([$id]);
+    }
 }
 ?>

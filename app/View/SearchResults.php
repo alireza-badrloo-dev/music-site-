@@ -184,8 +184,9 @@
                     <div class="icon-wrapper mb-3 mx-auto" style="border-radius: 50%;">
                         <img src="/img/music.png" class="img-fluid" alt="موزیک‌فا" />
                     </div>
-                    
-                    <h4 class="mb-4 text-primary fw-bold">نتایج جستجو برای: <strong><?= htmlspecialchars($query) ?: 'همه آهنگ‌ها' ?></strong>
+
+                    <h4 class="mb-4 text-primary fw-bold">نتایج جستجو برای:
+                        <strong><?= htmlspecialchars($query) ?: 'همه آهنگ‌ها' ?></strong>
                     </h4>
                 </div>
                 <?php
@@ -262,12 +263,12 @@
             ?>
         </div>
 
+    </div>
 
 
-
-        <?php
-        require "Layouts/Footer.php";
-        ?>
+    <?php
+    require "Layouts/Footer.php";
+    ?>
 
 </body>
 

@@ -5,20 +5,17 @@ class Router
 {
     protected static $routes = [];
 
-    public static function get($pattern, $controller, $method)
+    protected static function addroutes($route,$controller,$action,$method,$middleware){
+        self::$routes[$method][$route] = ["controller" => $controller, "action" => $action , "middleware" => $middleware];
+    }
+    public static function get($route, $controller, $action ,$middleware = "")
     {
-        self::$routes['GET'][$pattern] = [
-            'controller' => $controller,
-            'action' => $method
-        ];
+        self::addroutes($route,$controller,$action, "GET" , $middleware);
     }
 
-    public static function post($pattern, $controller, $method)
+    public static function post($route, $controller, $action, $middleware = "")
     {
-        self::$routes['POST'][$pattern] = [
-            'controller' => $controller,
-            'action' => $method
-        ];
+        self::addroutes($route,$controller,$action,"POST", $middleware);
     }
 
     public static function dispatch()
@@ -40,6 +37,11 @@ class Router
                 $params = array_filter($matches, "is_string", ARRAY_FILTER_USE_KEY);
                 $controller = $value["controller"];
                 $action = $value["action"];
+                $middleware = $value["middleware"];
+                if ($middleware) {
+                    $middleware =  new $middleware();
+                    $middleware->Handle();
+                }
                 $controller = new $controller();
                 return call_user_func_array([$controller, $action], array_values($params));
             }
