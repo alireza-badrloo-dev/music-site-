@@ -12,7 +12,7 @@ class SongModel extends Model
     public static function getFeaturedSongs($limit = 8)
     {
         $db = self::connect();
-        $stmt = $db->prepare("
+        $query = $db->prepare("
             SELECT s.id, s.nmusic AS song, s.image, a.name 
             FROM song s
             JOIN artist a ON s.artist_id = a.id
@@ -20,22 +20,22 @@ class SongModel extends Model
             ORDER BY s.time DESC
             LIMIT :limit
         ");
-        $stmt->bindValue(":limit", (int) $limit, PDO::PARAM_INT);
-        $stmt->execute();
+        $query->bindValue(":limit", (int) $limit, PDO::PARAM_INT);
+        $query->execute();
 
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        return $query->fetchAll(PDO::FETCH_ASSOC);
     }
     public static function getSongsByArtist($artist_id)
     {
         $db = self::connect();
-        $stmt = $db->prepare("
+        $query = $db->prepare("
             SELECT s.id, s.title, s.summary, s.image, s.nsong, s.time
             FROM song s
             WHERE s.artist_id = ?
             ORDER BY s.time DESC
         ");
-        $stmt->execute([$artist_id]);
-        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+        $query->execute([$artist_id]);
+        return $query->fetchAll(\PDO::FETCH_ASSOC);
     }
 
     public static function countAll()
@@ -47,11 +47,11 @@ class SongModel extends Model
     public static function getSongs($limit, $offset)
     {
         $db = self::connect();
-        $stmt = $db->prepare("SELECT s.*, a.name as artist_name FROM song s LEFT JOIN artist a ON s.artist_id = a.id ORDER BY s.time DESC LIMIT :limit OFFSET :offset");
-        $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
-        $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
-        $stmt->execute();
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $query = $db->prepare("SELECT s.*, a.name as artist_name FROM song s LEFT JOIN artist a ON s.artist_id = a.id ORDER BY s.time DESC LIMIT :limit OFFSET :offset");
+        $query->bindValue(':limit', $limit, PDO::PARAM_INT);
+        $query->bindValue(':offset', $offset, PDO::PARAM_INT);
+        $query->execute();
+        return $query->fetchAll(PDO::FETCH_ASSOC);
     }
 
 
@@ -63,55 +63,55 @@ class SongModel extends Model
         $db = self::connect();
         $offset = ($page - 1) * $limit;
 
-        $stmt = $db->prepare("SELECT * FROM song ORDER BY time DESC LIMIT :limit OFFSET :offset");
-        $stmt->bindValue(':limit', (int) $limit, \PDO::PARAM_INT);
-        $stmt->bindValue(':offset', (int) $offset, \PDO::PARAM_INT);
-        $stmt->execute();
+        $query = $db->prepare("SELECT * FROM song ORDER BY time DESC LIMIT :limit OFFSET :offset");
+        $query->bindValue(':limit', (int) $limit, \PDO::PARAM_INT);
+        $query->bindValue(':offset', (int) $offset, \PDO::PARAM_INT);
+        $query->execute();
 
-        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+        return $query->fetchAll(\PDO::FETCH_ASSOC);
     }
 
     public static function getSongsWithArtist($limit, $offset)
     {
         $db = self::connect();
-        $stmt = $db->prepare("
+        $query = $db->prepare("
         SELECT s.id, s.title, s.time, a.name AS artist_name
         FROM song s
         LEFT JOIN artist a ON s.artist_id = a.id
         ORDER BY s.id DESC
         LIMIT :limit OFFSET :offset
     ");
-        $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
-        $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
-        $stmt->execute();
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $query->bindValue(':limit', $limit, PDO::PARAM_INT);
+        $query->bindValue(':offset', $offset, PDO::PARAM_INT);
+        $query->execute();
+        return $query->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public static function getLatest($limit = 15)
     {
         $db = self::connect();
-        $stmt = $db->prepare("SELECT id, title FROM " . static::$table . " ORDER BY time DESC LIMIT :limit");
-        $stmt->bindValue(':limit', $limit, \PDO::PARAM_INT);
-        $stmt->execute();
-        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+        $query = $db->prepare("SELECT id, title FROM " . static::$table . " ORDER BY time DESC LIMIT :limit");
+        $query->bindValue(':limit', $limit, \PDO::PARAM_INT);
+        $query->execute();
+        return $query->fetchAll(\PDO::FETCH_ASSOC);
     }
 
     public static function find($id)
     {
         $db = self::connect();
-        $stmt = $db->prepare("SELECT * FROM " . static::$table . " WHERE id = ?");
-        $stmt->execute([$id]);
-        return $stmt->fetch(\PDO::FETCH_ASSOC);
+        $query = $db->prepare("SELECT * FROM " . static::$table . " WHERE id = ?");
+        $query->execute([$id]);
+        return $query->fetch(\PDO::FETCH_ASSOC);
     }
 
     // گرفتن آهنگ‌های یک خواننده با صفحه‌بندی
     public static function countByArtist($artist_id)
     {
         $db = self::connect();
-        $stmt = $db->prepare("SELECT COUNT(*) FROM song WHERE artist_id = :artist_id");
-        $stmt->bindValue(':artist_id', $artist_id, \PDO::PARAM_INT);
-        $stmt->execute();
-        return $stmt->fetchColumn();
+        $query = $db->prepare("SELECT COUNT(*) FROM song WHERE artist_id = :artist_id");
+        $query->bindValue(':artist_id', $artist_id, \PDO::PARAM_INT);
+        $query->execute();
+        return $query->fetchColumn();
     }
 
 
@@ -119,17 +119,17 @@ class SongModel extends Model
     {
         $offset = ($page - 1) * $limit;
         $db = self::connect();
-        $stmt = $db->prepare("
+        $query = $db->prepare("
         SELECT * FROM song 
         WHERE artist_id = :artist_id 
         ORDER BY time DESC 
         LIMIT :limit OFFSET :offset
     ");
-        $stmt->bindValue(':artist_id', $artist_id, \PDO::PARAM_INT);
-        $stmt->bindValue(':limit', $limit, \PDO::PARAM_INT);
-        $stmt->bindValue(':offset', $offset, \PDO::PARAM_INT);
-        $stmt->execute();
-        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+        $query->bindValue(':artist_id', $artist_id, \PDO::PARAM_INT);
+        $query->bindValue(':limit', $limit, \PDO::PARAM_INT);
+        $query->bindValue(':offset', $offset, \PDO::PARAM_INT);
+        $query->execute();
+        return $query->fetchAll(\PDO::FETCH_ASSOC);
     }
     // گرفتن آهنگ‌ها با سرچ و صفحه‌بندی
     public static function search($query = '', $page = 1, $limit = 5)
@@ -144,12 +144,12 @@ class SongModel extends Model
             $params[':q'] = "%$query%";
         }
 
-        // تعداد کل
+        
         $stmtCount = $db->prepare("SELECT COUNT(*) FROM " . self::$table . $sqlWhere);
         $stmtCount->execute($params);
         $totalSongs = $stmtCount->fetchColumn();
 
-        // نتایج
+        
         $stmt = $db->prepare("SELECT * FROM " . self::$table . $sqlWhere . " ORDER BY time DESC LIMIT :limit OFFSET :offset");
 
         if ($query !== '') {
@@ -208,23 +208,23 @@ class SongModel extends Model
     public static function getPaginated($limit, $offset)
     {
         $db = self::connect();
-        $stmt = $db->prepare("SELECT s.id, s.title, s.time, s.nsong, a.name AS artist_name
+        $query = $db->prepare("SELECT s.id, s.title, s.time, s.nsong, a.name AS artist_name
                               FROM song s
                               LEFT JOIN artist a ON s.artist_id = a.id
                               ORDER BY s.time DESC
                               LIMIT :limit OFFSET :offset");
-        $stmt->bindValue(':limit', $limit, \PDO::PARAM_INT);
-        $stmt->bindValue(':offset', $offset, \PDO::PARAM_INT);
-        $stmt->execute();
-        return $stmt->fetchAll();
+        $query->bindValue(':limit', $limit, \PDO::PARAM_INT);
+        $query->bindValue(':offset', $offset, \PDO::PARAM_INT);
+        $query->execute();
+        return $query->fetchAll();
     }
 
     public static function create(array $data)
     {
         $db = self::connect();
-        $stmt = $db->prepare("INSERT INTO song (title, nmusic, artist_id, summary, image, nsong, is_featured, madahi, time)
+        $query = $db->prepare("INSERT INTO song (title, nmusic, artist_id, summary, image, nsong, is_featured, madahi, time)
                               VALUES (:title, :nmusic, :artist_id, :summary, :image, :nsong, :is_featured, :madahi, :time)");
-        return $stmt->execute($data);
+        return $query->execute($data);
     }
 
     public static function updateSong($id, $post, $files, $oldSong)
@@ -258,11 +258,11 @@ class SongModel extends Model
         move_uploaded_file($files['file']['tmp_name'], "songs/" . $nsong);
     }
 
-    $stmt = $db->prepare("UPDATE song 
+    $query = $db->prepare("UPDATE song 
         SET title=?, summary=?, image=?, nsong=?, artist_id=?, is_featured=?, nmusic=?, madahi=? 
         WHERE id=?");
 
-    return $stmt->execute([$title, $summary, $image, $nsong, $artist_id, $is_featured, $nmusic, $madahi, $id]);
+    return $query->execute([$title, $summary, $image, $nsong, $artist_id, $is_featured, $nmusic, $madahi, $id]);
 }
 
 
@@ -270,10 +270,10 @@ class SongModel extends Model
     public static function getSongById($id)
     {
         $db = self::connect();
-        $stmt = $db->prepare("SELECT * FROM " . self::$table . " WHERE id = :id LIMIT 1");
-        $stmt->bindValue(':id', (int) $id, \PDO::PARAM_INT);
-        $stmt->execute();
-        return $stmt->fetch(\PDO::FETCH_ASSOC);
+        $query = $db->prepare("SELECT * FROM " . self::$table . " WHERE id = :id LIMIT 1");
+        $query->bindValue(':id', (int) $id, \PDO::PARAM_INT);
+        $query->execute();
+        return $query->fetch(\PDO::FETCH_ASSOC);
     }
 
 

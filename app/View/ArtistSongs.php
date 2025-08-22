@@ -164,13 +164,13 @@
             <div class=" col-lg-6">
                 <div class="card text-center p-4 mb-4 custom-info-card">
                     <div class="icon-wrapper mb-3 mx-auto" style="border-radius: 50%;">
-                        <img src="/img/music.png" class="img-fluid" alt="موزیک‌فا" />
+                        <img src="/img/music.png" class="img-fluid" alt="موزیکو" />
                     </div>
-                    
+
                     <h4 class="text-center text-primary fw-bold">آهنگ‌های <?= htmlspecialchars($artist['name']) ?>
                     </h4>
                 </div>
- 
+
                 <?php if (empty($songs)): ?>
                     <div class="alert alert-warning">هیچ آهنگی برای این خواننده ثبت نشده است.</div>
                 <?php else:
@@ -201,7 +201,7 @@
                                 <div class="text-center my-4">
                                     <h5>پخش آنلاین</h5>
                                     <audio controls style="width: 100%">
-                                        <source src="/songs/<?= $song["nsong"] ?>" type="audio/mpeg"> مرورگر شما
+                                        <source src="/songs/<?= $item["nsong"] ?>" type="audio/mpeg"> مرورگر شما
                                         از پخش آنلاین پشتیبانی نمی‌کند.
                                     </audio>
                                 </div>

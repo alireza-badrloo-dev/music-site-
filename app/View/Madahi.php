@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>دانلود آهنگ جدید</title>
+    <title> مداحی</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet" />
 
     <!-- Bootstrap Icons -->
@@ -157,11 +157,11 @@
             <div class=" col-lg-6">
                 <div class="card text-center p-4 mb-4 custom-info-card">
                     <div class="icon-wrapper mb-3 mx-auto" style="border-radius: 50%;">
-                        <img src="/img/music.png" class="img-fluid" alt="موزیک‌فا" />
+                        <img src="/img/music.png" class="img-fluid" alt="موزیکو" />
                     </div>
                     <h5 class="mb-3 text-primary fw-bold fs-4">مداحی</h5>
                     <p class="text-muted fs-6 lh-lg">
-                        گلچینی از بهترین مداحی‌های رسانه موزیک‌فا با کیفیت عالی و پخش آنلاین.
+                        گلچینی از بهترین مداحی‌های رسانه موزیکو با کیفیت عالی و پخش آنلاین.
                     </p>
                 </div>
 

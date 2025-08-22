@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>دانلود آهنگ جدید</title>
+    <title> آهنگ های ویژه</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet" />
 
     <!-- Bootstrap Icons -->
@@ -154,11 +154,11 @@
             <div class=" col-lg-6">
                 <div class="card text-center p-4 mb-4 custom-info-card">
                     <div class="icon-wrapper mb-3 mx-auto" style="border-radius: 50%;">
-                        <img src="/img/music.png" class="img-fluid" alt="موزیک‌فا" />
+                        <img src="/img/music.png" class="img-fluid" alt="موزیکو" />
                     </div>
-                    <h5 class="mb-3 text-primary fw-bold fs-4">آهنگ‌های ویژه</h5>
+                    <h5 class="mb-3 text-primary fw-bold fs-4">موزیک های ویژه</h5>
                     <p class="text-muted fs-6 lh-lg">
-                        گلچینی از بهترین موزیک‌های ویژه رسانه موزیک‌فا با کیفیت عالی و پخش آنلاین.
+                        گلچینی از بهترین موزیک‌های ویژه رسانه موزیکو با کیفیت عالی و پخش آنلاین.
                     </p>
                 </div>
 
@@ -170,7 +170,8 @@
                         </div>
                         <div class="d-flex align-items-center rounded-2 rounded-bottom-0" style="background-color: #162a42">
                             <p class="mt-3 text-white p-2">
-                                <?= unixtimestamp_to_shamsi($item["time"], "HH:mm:ss_y/MM/dd") ?></p>
+                                <?= unixtimestamp_to_shamsi($item["time"], "HH:mm:ss_y/MM/dd") ?>
+                            </p>
                         </div>
                     </div>
 

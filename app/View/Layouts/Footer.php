@@ -5,10 +5,10 @@
                 <p class="mb-1 small">
                     تمام حقوق قالب و محتوای سایت محفوظ است. هرگونه کپی‌برداری غیرقانونی و
                     بدون اجازه از سایت
-                    <span class="text-primary fw-bold">موزیکفا</span> پیگرد قانونی دارد.
+                    <span class="text-primary fw-bold">موزیکو</span> پیگرد قانونی دارد.
                 </p>
                 <p class="small text-secondary">
-                    © 2025 MusicFa.ir - All Rights Reserved.
+                    © 2025 MusicCo.ir - All Rights Reserved.
                 </p>
             </div>
 

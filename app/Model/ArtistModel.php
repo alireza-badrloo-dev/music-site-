@@ -14,7 +14,7 @@ class ArtistModel extends Model
         return self::select(['id', 'name']);
     }
 
-    // گرفتن خواننده با ID
+    // گرفتن خواننده  ID
     public static function getArtistById($id)
     {
         return self::find($id);
@@ -26,41 +26,41 @@ class ArtistModel extends Model
         $offset = ($page - 1) * $limit;
         $db = self::connect();
 
-        $stmt = $db->prepare("
+        $query = $db->prepare("
             SELECT *
             FROM song
             WHERE artist_id = :artist_id
             ORDER BY time DESC
             LIMIT :limit OFFSET :offset
         ");
-        $stmt->bindValue(':artist_id', $artist_id, PDO::PARAM_INT);
-        $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
-        $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
-        $stmt->execute();
+        $query->bindValue(':artist_id', $artist_id, PDO::PARAM_INT);
+        $query->bindValue(':limit', $limit, PDO::PARAM_INT);
+        $query->bindValue(':offset', $offset, PDO::PARAM_INT);
+        $query->execute();
 
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        return $query->fetchAll(PDO::FETCH_ASSOC);
     }
 
     // گرفتن تعداد کل آهنگ‌های یک خواننده
     public static function countSongsByArtist($artist_id)
     {
         $db = self::connect();
-        $stmt = $db->prepare("SELECT COUNT(*) FROM song WHERE artist_id = :artist_id");
-        $stmt->bindValue(':artist_id', $artist_id, PDO::PARAM_INT);
-        $stmt->execute();
-        return (int) $stmt->fetchColumn();
+        $query = $db->prepare("SELECT COUNT(*) FROM song WHERE artist_id = :artist_id");
+        $query->bindValue(':artist_id', $artist_id, PDO::PARAM_INT);
+        $query->execute();
+        return (int) $query->fetchColumn();
     }
 
     // تعداد کل خوانندگان
     public static function countAll()
     {
         $db = self::connect();
-        $stmt = $db->query("SELECT COUNT(*) as total FROM " . static::$table);
-        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+        $query = $db->query("SELECT COUNT(*) as total FROM " . static::$table);
+        $result = $query->fetch(PDO::FETCH_ASSOC);
         return (int) $result['total'];
     }
 
-    // گرفتن همه خوانندگان مرتب شده بر اساس نام
+    // گرفتن همه خوانندگان مرتب شده بر اساس شناسه
     public static function getAll()
     {
         $db = self::connect();
@@ -71,16 +71,16 @@ class ArtistModel extends Model
     public static function add($name)
     {
         $db = self::connect();
-        $stmt = $db->prepare("INSERT INTO artist (name) VALUES (?)");
-        return $stmt->execute([$name]);
+        $query = $db->prepare("INSERT INTO artist (name) VALUES (?)");
+        return $query->execute([$name]);
     }
 
     // حذف خواننده
     public static function delete($id)
     {
         $db = self::connect();
-        $stmt = $db->prepare("DELETE FROM artist WHERE id = ?");
-        return $stmt->execute([$id]);
+        $query = $db->prepare("DELETE FROM artist WHERE id = ?");
+        return $query->execute([$id]);
     }
 }
 ?>

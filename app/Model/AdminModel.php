@@ -4,7 +4,8 @@ namespace App\Model;
 
 use Core\Model;
 
-class AdminModel extends Model{
+class AdminModel extends Model
+{
     protected static $table = "admin";
 
     public static function find_by_email($email)
@@ -16,4 +17,14 @@ class AdminModel extends Model{
         $query->execute([$email]);
         return $query->fetch();
     }
+
+    public static function getById($id)
+    {
+        $db = self::connect();
+        $query = $db->prepare("SELECT * FROM admin WHERE id = ?");
+        $query->execute([$id]);
+        return $query->fetch(\PDO::FETCH_ASSOC);
+    }
+
+
 }

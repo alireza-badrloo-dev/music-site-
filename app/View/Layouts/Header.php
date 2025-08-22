@@ -3,9 +3,9 @@
     <div class="container">
         <div class="d-flex justify-content-center align-items-center me-2">
             <a class="justify-content-center align-items-center" href="#">
-                <img src="/img/music.png" alt="index.php" style="width: 48px; height: 48px" />
+                <img src="/img/music.png" alt="/#home" style="width: 48px; height: 48px" />
             </a>
-            <span class="ms-1 me-3" style="font-size: larger; color: #007bff">موزیکفا</span>
+            <span class="ms-1 me-3" style="font-size: larger; color: #007bff">موزیکو</span>
         </div>
 
         <button style="background-color: white !important" class="navbar-toggler" type="button"
@@ -16,9 +16,9 @@
         <div class="collapse navbar-collapse" id="navbarMain">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                 <li class="nav-item">
-                    <a class="nav-link" href="/#home">آهنگ‌های جدید</a>
+                    <a class="nav-link" href="/#home">موزیک های جدید</a>
                 </li>
-                <li class="nav-item"><a class="nav-link" href="/featured">اهنگ های ویژه</a></li>
+                <li class="nav-item"><a class="nav-link" href="/featured">موزیک های ویژه</a></li>
                 <li class="nav-item"><a class="nav-link" href="/madahi">مداحی</a></li>
                 <li class="nav-item"><a class="nav-link" href="#">ریمیکس</a></li>
             </ul>
@@ -58,7 +58,7 @@
                         <img src="/images/<?= htmlspecialchars($item["image"]) ?>" alt="آهنگ" class="w-100 rounded" />
 
                         <!-- نشان ویژه -->
-                        <span class="badge-special">آهنگ ویژه</span>
+                        <span class="badge-special">موزیک ویژه</span>
 
                         <!-- اطلاعات روی تصویر -->
                         <div class="info-overlay text-white text-center p-2">

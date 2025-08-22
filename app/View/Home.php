@@ -38,7 +38,7 @@
 
     <!-- فونت فارسی -->
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="/css/style.css">
 
     <style>
         body {
@@ -182,12 +182,12 @@
 
                 <div class="card text-center p-4 mb-4 custom-info-card">
                     <div class="icon-wrapper mb-3 mx-auto" style="border-radius: 50%;">
-                        <img src="/img/music.png" class="img-fluid" alt="موزیک‌فا" />
+                        <img src="/img/music.png" class="img-fluid" alt="موزیکو" />
                     </div>
                     <h5 class="mb-3 text-primary fw-bold fs-4">آهنگ جدید</h5>
                     <p class="text-muted fs-6 lh-lg">
                         آهنگ جدید MP3 | دانلود بهترین موزیک‌های جدید ایرانی با لینک مستقیم و کیفیت بالا از رسانه
-                        موزیک‌فا،
+                        موزیکو,
                         همراه با
                         متن و کیفیت 320 و 128 هر آهنگ.<br /><br />
                         موزیک‌های معروف خواننده‌های ایرانی در سبک‌های مختلف: <strong>شاد</strong> /

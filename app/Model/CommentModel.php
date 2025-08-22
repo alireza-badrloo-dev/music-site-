@@ -12,38 +12,38 @@ class CommentModel extends Model
     public static function getAllWithSong()
     {
         $db = self::connect();
-        $stmt = $db->query("
+        $query = $db->query("
             SELECT comment.*, song.title AS song_title
             FROM comment
             LEFT JOIN song ON comment.song_id = song.id
             ORDER BY comment.time DESC
         ");
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        return $query->fetchAll(PDO::FETCH_ASSOC);
     }
 
     // گرفتن نظرات یک آهنگ خاص
     public static function getCommentsBySongId($song_id)
     {
         $db = self::connect();
-        $stmt = $db->prepare("SELECT name, time, message FROM comment WHERE song_id=? ORDER BY time DESC");
-        $stmt->execute([$song_id]);
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $query = $db->prepare("SELECT name, time, message FROM comment WHERE song_id=? ORDER BY time DESC");
+        $query->execute([$song_id]);
+        return $query->fetchAll(PDO::FETCH_ASSOC);
     }
 
     // حذف نظر با ID
     public static function deleteById($id)
     {
         $db = self::connect();
-        $stmt = $db->prepare("DELETE FROM comment WHERE id = ?");
-        return $stmt->execute([$id]);
+        $query = $db->prepare("DELETE FROM comment WHERE id = ?");
+        return $query->execute([$id]);
     }
 
     // تعداد کل نظرات
     public static function countAll()
     {
         $db = self::connect();
-        $stmt = $db->query("SELECT COUNT(*) as total FROM " . static::$table);
-        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+        $query = $db->query("SELECT COUNT(*) as total FROM " . static::$table);
+        $result = $query->fetch(PDO::FETCH_ASSOC);
         return (int) $result['total'];
     }
 }

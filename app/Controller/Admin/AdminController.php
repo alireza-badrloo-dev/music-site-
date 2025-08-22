@@ -17,7 +17,7 @@ class AdminController extends Controller
     }
     public function dashboard()
     {
-        // نام مدیر
+        
         $adminName = $_SESSION['MyAdminAuth']['name'] ?? 'ناشناس';
 
         // تعداد کل
@@ -32,13 +32,14 @@ class AdminController extends Controller
         $totalPages = ceil($totalSongs / $limit);
         $panel_title = "داشبورد";
         $songs = \App\Model\SongModel::getSongsByPage($page, $limit);
-        // محاسبه offset
+
+       
         $offset = ($page - 1) * $limit;
 
-        // گرفتن آهنگ‌ها با نام خواننده
+        
         $songs = SongModel::getSongsWithArtist($limit, $offset);
 
-        // ارسال به ویو
+        
         view("/Admin/Dashboard", compact(
             "adminName",
             "songCount",
@@ -79,6 +80,7 @@ class AdminController extends Controller
 
 
     }
+
     // صفحه افزودن آهنگ
     public function AddSongs()
     {
@@ -88,7 +90,6 @@ class AdminController extends Controller
         // اگر فرم ارسال شده
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-            // اعتبارسنجی فیلدها
             $title = $_POST['title'] ?? '';
             $nmusic = $_POST['nmusic'] ?? '';
             $artistId = (int) ($_POST['artist_id'] ?? 0);
@@ -147,12 +148,12 @@ class AdminController extends Controller
                 }
             }
 
-            // ریدایرکت به صفحه خود فرم
+            
             header('Location: /admin/AddSongs');
             exit;
         }
 
-        // نمایش ویو
+       
         view('Admin/AddSongs', ['artists' => $artists, "panel_title" => "آهنگ ها"]);
     }
 
@@ -199,10 +200,10 @@ class AdminController extends Controller
     {
         $adminName = $_SESSION['MyAdminAuth']['name'] ?? 'ناشناس';
 
-        // گرفتن همه نظرات همراه با نام آهنگ
+        
         $comments = CommentModel::getAllWithSong();
 
-        // ارسال به ویو
+        
         view('Admin/Comments', [
             'adminName' => $adminName,
             'comments' => $comments,
@@ -265,7 +266,7 @@ class AdminController extends Controller
             exit;
         }
 
-        $deleted = \App\Model\SongModel::delete($id); // فرض می‌کنیم متد delete در SongModel هست
+        $deleted = \App\Model\SongModel::delete($id); 
         if ($deleted) {
             $_SESSION['success'] = "آهنگ با موفقیت حذف شد.";
         } else {

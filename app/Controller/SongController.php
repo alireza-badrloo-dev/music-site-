@@ -34,7 +34,7 @@ class SongController
         $totalSongs = SongModel::countAll();
         $totalPages = ceil($totalSongs / $limit);
 
-        // ویو
+        
         require '../app/View/songs/index.php';
     }
 

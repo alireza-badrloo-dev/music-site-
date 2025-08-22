@@ -50,7 +50,7 @@ class HomeController extends Controller
             }
         }
 
-        view("Music", ["song" => $song, "comments" => $comments, "id" => $id]);
+        view("Music", ["song" => $song, "comments" => $comments, "id" => $id ]);
     }
 
     public function addComment()
