@@ -1,28 +1,4 @@
-<?php
-// try {
-//   $db = new PDO("mysql:host=localhost;dbname=music;charset=utf8", "root", "");
-// } catch (PDOException $e) {
-//   die($e->getMessage());
-// }
 
-// // شماره صفحه فعلی از آدرس می‌گیریم یا پیش‌فرض 1
-// $page = isset($_GET['page']) && is_numeric($_GET['page']) ? (int) $_GET['page'] : 1;
-
-// // تعداد موزیک‌ها در هر صفحه
-// $limit = 5;
-// $offset = ($page - 1) * $limit;
-
-// // گرفتن موزیک‌ها برای صفحه جاری با محدودیت و افست
-// $query = $db->prepare("SELECT * FROM song WHERE madahi = 0 OR madahi IS NULL ORDER BY time DESC LIMIT :limit OFFSET :offset");
-// $query->bindValue(':limit', $limit, PDO::PARAM_INT);
-// $query->bindValue(':offset', $offset, PDO::PARAM_INT);
-// $query->execute();
-// $data = $query->fetchAll();
-
-// // تعداد کل موزیک‌ها برای محاسبه تعداد صفحات
-// $totalSongs = $db->query("SELECT COUNT(*) FROM song")->fetchColumn();
-// $totalPages = ceil($totalSongs / $limit);
-?>
 
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
