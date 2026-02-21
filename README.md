@@ -1,2 +1,2 @@
 ### صفحه اصلی
-(screenshots/home.png)
+![صفجه اصلی](screenshots/home.png)
